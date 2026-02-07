@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Funi, be my Valentine? 😏❤️</title>
+  <style>
+    :root{
+      --bg1:#fff1f5; --bg2:#ffe6ef;
+      --card:#ffffffcc; --text:#1f1f1f;
+      --accent:#ff2e63; --accent2:#ff7aa2;
+      --shadow: 0 18px 60px rgba(0,0,0,.14);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(900px 520px at 20% 10%, var(--bg2), transparent 60%),
+        radial-gradient(800px 520px at 80% 90%, #ffeef3, transparent 55%),
+        linear-gradient(135deg, var(--bg1), #fff);
+      overflow:hidden;
+      color:var(--text);
+      padding: 18px;
+    }
+
+    /* Phone-friendly container */
+    .wrap{
+      width:min(420px, 94vw);
+      position:relative;
+      z-index:2;
+    }
+
+    /* WhatsApp-ish chat bubble look */
+    .card{
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,46,99,.16);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:14px 16px;
+      background: linear-gradient(135deg, rgba(255,46,99,.18), rgba(255,122,162,.14));
+      border-bottom: 1px solid rgba(255,46,99,.10);
+    }
+
+    .avatar{
+      width:42px;height:42px;border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display:grid;place-items:center;
+      color:#fff;font-weight:800;
+      box-shadow: 0 12px 30px rgba(255,46,99,.25);
+      flex:0 0 auto;
+    }
+    .meta{line-height:1.1}
+    .meta .name{font-weight:800;font-size:1.02rem}
+    .meta .status{font-size:.86rem;opacity:.75}
+
+    .chat{
+      padding: 14px 14px 10px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .bubble{
+      max-width: 92%;
+      padding: 12px 12px;
+      border-radius: 16px;
+      position:relative;
+      font-size: 1rem;
+      line-height:1.35;
+      word-wrap:break-word;
+    }
+    .in{
+      align-self:flex-start;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.06);
+      border-top-left-radius: 8px;
+    }
+    .out{
+      align-self:flex-end;
+      background: linear-gradient(135deg, rgba(255,46,99,.92), rgba(255,122,162,.92));
+      color:#fff;
+      border-top-right-radius: 8px;
+      box-shadow: 0 10px 26px rgba(255,46,99,.24);
+    }
+    .time{
+      display:block;
+      font-size:.72rem;
+      opacity:.7;
+      margin-top:6px;
+      text-align:right;
+    }
+
+    .actions{
+      padding: 12px 14px 16px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    button{
+      border:0;
+      cursor:pointer;
+      font-weight:800;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 1rem;
+      transition: transform .10s ease, box-shadow .2s ease, opacity .2s ease;
+      user-select:none;
+    }
+    button:active{transform: translateY(1px) scale(.99)}
+    .yes{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#fff;
+      box-shadow: 0 14px 30px rgba(255,46,99,.28);
+    }
+    .maybe{
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(0,0,0,.10);
+      color:#222;
+    }
+    .no{
+      background: rgba(255,255,255,.85);
+      border: 1px dashed rgba(255,46,99,.40);
+      color:#ff2e63;
+      position: relative;
+    }
+
+    .hint{
+      text-align:center;
+      font-size:.92rem;
+      opacity:.8;
+      padding: 0 16px 16px;
+    }
+
+    /* Floating hearts */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:1;
+      opacity:.9;
+    }
+    .heart{
+      position:absolute;
+      bottom:-20px;
+      font-size: 18px;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,.06));
+    }
+    @keyframes floatUp{
+      0%{ transform: translateY(0) scale(.9); opacity:0; }
+      10%{ opacity:1; }
+      100%{ transform: translateY(-110vh) scale(1.25); opacity:0; }
+    }
+
+    /* Confetti-ish sparkles */
+    .spark{
+      position:fixed;
+      width:6px;height:6px;border-radius:2px;
+      background: rgba(255,255,255,.9);
+      box-shadow: 0 0 0 6px rgba(255,46,99,.12);
+      animation: pop 900ms ease-out forwards;
+      pointer-events:none;
+      z-index:3;
+    }
+    @keyframes pop{
+      0%{ transform: translate(-50%,-50%) scale(.2); opacity:0; }
+      30%{ opacity:1; }
+      100%{ transform: translate(-50%,-50%) scale(2.4); opacity:0; }
+    }
+
+    /* Small footer */
+    .footer{
+      font-size:.78rem;
+      opacity:.6;
+      text-align:center;
+      margin-top:10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="topbar">
+        <div class="avatar">F</div>
+        <div class="meta">
+          <div class="name">Funi</div>
+          <div class="status">Online • probably thinking about snacks</div>
+        </div>
+      </div>
+
+      <div class="chat" id="chat">
+        <div class="bubble in">
+          Hey Funi 👋
+          <span class="time" id="t1"></span>
+        </div>
+
+        <div class="bubble out">
+          Quick question… and please don’t consult your lawyer 😏
+          <span class="time" id="t2"></span>
+        </div>
+
+        <div class="bubble out">
+          Will you be my Valentine? ❤️
+          <span class="time" id="t3"></span>
+        </div>
+
+        <div class="bubble in">
+          Choose wisely… my feelings are fragile but my jokes are not 😌
+          <span class="time" id="t4"></span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="yes" onclick="sayYes()">Yes 😍</button>
+        <button class="maybe" onclick="sayMaybe()">Maybe 🤭</button>
+        <button class="no" id="noBtn" onclick="sayNo()">No 🙃</button>
+      </div>
+
+      <div class="hint" id="hint">
+        Tip: On WhatsApp, you’d probably press “Yes” by accident. Let’s recreate that magic ✨
+      </div>
+    </div>
+
+    <div class="footer">Made with 1% courage, 99% vibes ❤️</div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    // Set little message times (like chat)
+    function nowTime(){
+      const d = new Date();
+      return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    }
+    ["t1","t2","t3","t4"].forEach(id => {
+      document.getElementById(id).textContent = nowTime();
+    });
+
+    // Floating hearts generator
+    const hearts = document.getElementById("hearts");
+    setInterval(() => {
+      const h = document.createElement("div");
+      h.className = "heart";
+      const emojis = ["❤️","💖","💕","💘","💗","💞"];
+      h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      h.style.left = (Math.random()*100) + "vw";
+      h.style.animationDuration = (4 + Math.random()*3) + "s";
+      h.style.opacity = (0.4 + Math.random()*0.6);
+      hearts.appendChild(h);
+      setTimeout(() => h.remove(), 7500);
+    }, 420);
+
+    // Make "No" button dodge taps (phone-friendly)
+    const noBtn = document.getElementById("noBtn");
+    const card = document.getElementById("card");
+
+    function dodge(){
+      const rect = card.getBoundingClientRect();
+      const maxX = rect.width - 120;
+      const maxY = rect.height - 80;
+
+      // Random position inside the card
+      const x = 20 + Math.random() * Math.max(20, maxX - 40);
+      const y = 90 + Math.random() * Math.max(20, maxY - 130);
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      // tiny sparkle where it moved
+      sparkle(rect.left + x + 50, rect.top + y + 18);
+    }
+
+    // On touch devices, start dodging on hover/press
+    noBtn.addEventListener("mouseenter", dodge);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); dodge(); }, {passive:false});
+
+    function addBubble(text, side="in"){
+      const chat = document.getElementById("chat");
+      const bubble = document.createElement("div");
+      bubble.className = `bubble ${side}`;
+      bubble.innerHTML = `${text}<span class="time">${nowTime()}</span>`;
+      chat.appendChild(bubble);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function sparkle(x,y){
+      const s = document.createElement("div");
+      s.className = "spark";
+      s.style.left = x + "px";
+      s.style.top = y + "px";
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(), 950);
+    }
+
+    function sayYes(){
+      document.getElementById("hint").textContent = "Correct answer detected ✅ (you’re officially my favorite notification).";
+      addBubble("YAAAAAY 😍💃", "in");
+      addBubble("Okay cool, so… what time am I picking you up? 😏", "out");
+      addBubble("Also: I promise to be 10/10 cute and 2/10 annoying (max).", "out");
+      // celebration sparkles
+      for(let i=0;i<10;i++){
+        sparkle(window.innerWidth*(0.2+Math.random()*0.6), window.innerHeight*(0.25+Math.random()*0.4));
+      }
+    }
+
+    function sayMaybe(){
+      document.getElementById("hint").textContent = "‘Maybe’ is just ‘Yes’ wearing sunglasses 😎";
+      addBubble("Maybe 🤭", "in");
+      addBubble("I accept. That’s basically a ‘Yes’ in Valentine language 😌❤️", "out");
+      addBubble("I’ll send the calendar invite… (kidding… unless?)", "out");
+    }
+
+    function sayNo(){
+      // In case they somehow catch it 😅
+      document.getElementById("hint").textContent = "Interesting… your ‘No’ seems to be buffering 🤔";
+      addBubble("No 🙃", "in");
+      addBubble("Plot twist: your phone autocorrected. It meant ‘Yes’ 😇", "out");
+      dodge();
+    }
+  </script>
+
+</body>
+</html>
